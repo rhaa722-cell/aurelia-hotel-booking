@@ -14,7 +14,7 @@ async function start() {
     const { worker } = await import('./mocks/browser')
     await worker.start({
       onUnhandledRequest: 'bypass',
-      serviceWorker: { url: '/mockServiceWorker.js' },
+      serviceWorker: { url: '/sw.js' },
     })
   } catch (err) {
     console.error('Mock API failed to start. Did you run: npx msw init public/ --save ?', err)

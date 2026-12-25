@@ -1,15 +1,15 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, Outlet } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import ToastHost from './components/ToastHost'
 import ProtectedRoute from './components/ProtectedRoute'
 import { useThemeStore } from './store/themeStore'
 import Home from './pages/Home'
-import RoomDetails from './pages/RoomDetails'
-import Checkout from './pages/Checkout'
-import MyBookings from './pages/MyBookings'
-import Reception from './pages/Reception'
-import Admin from './pages/Admin'
+const RoomDetails = lazy(() => import('./pages/RoomDetails'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const MyBookings = lazy(() => import('./pages/MyBookings'))
+const Reception = lazy(() => import('./pages/Reception'))
+const Admin = lazy(() => import('./pages/Admin'))
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import NotFound from './pages/NotFound'
@@ -31,7 +31,9 @@ function Layout() {
       </a>
       <Navbar />
       <main id="main" className="mx-auto max-w-6xl px-4 py-8">
-        <Outlet />
+        <Suspense fallback={<p aria-busy="true">Loading...</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <ToastHost />
     </div>

@@ -1,6 +1,7 @@
 import { useAuthStore } from '../store/authStore'
 import { useBookings, useUpdate } from '../lib/useBookings'
 import { today } from '../lib/booking'
+import { downloadInvoice } from '../lib/invoice'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
 
@@ -32,11 +33,18 @@ export default function MyBookings() {
                   <h3 className="font-medium">{b.roomName}</h3>
                   <p className="text-sm">{b.checkIn} to {b.checkOut} · ${b.total.toFixed(2)} · {b.status}</p>
                 </div>
+                <div className="flex gap-2">
+                {b.status !== 'Cancelled' && (
+                  <button type="button" className="btn-ghost" onClick={() => downloadInvoice(b)}>
+                    Invoice (PDF)
+                  </button>
+                )}
                 {b.status === 'Confirmed' && b.checkIn >= today() && (
                   <button type="button" className="btn-ghost" onClick={() => update(`/bookings/${b.id}`, 'Cancelled', 'Booking cancelled.')}>
                     Cancel
                   </button>
                 )}
+                </div>
               </article>
             ))}
           </div>

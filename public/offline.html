@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Offline - Aurelia Hotel</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --card:#fff; --line:#e7e5e4; --accent:#0F5257; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0a09; --fg:#f5f5f4; --card:#1c1917; --line:#292524; --accent:#B8893B; } }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:40rem; margin:0 auto; padding:2rem 1rem; }
+  h1 { color:var(--accent); margin:0 0 .5rem; }
+  li { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem 1rem; margin-top:.5rem; list-style:none; display:flex; justify-content:space-between; }
+  ul { padding:0; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:.6rem 1rem; font-size:1rem; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>You are offline</h1>
+  <p>Aurelia Hotel needs a connection to book rooms. Check your internet and try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+  <h2>Rooms saved on this device</h2>
+  <ul id="rooms"><li>No saved rooms yet. Open the site once while online.</li></ul>
+</main>
+<script>
+  caches.open('aurelia-api').then((c) => c.match('/cached/rooms')).then((r) => r && r.json()).then((rooms) => {
+    if (!rooms || !rooms.length) return
+    document.getElementById('rooms').innerHTML = rooms
+      .map((r) => '<li><span>' + r.name + ' (' + r.type + ')</span><strong>$' + r.price + '</strong></li>')
+      .join('')
+  }).catch(() => {})
+</script>
+</body>
+</html>
